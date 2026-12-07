@@ -1,88 +1,73 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 999;
+  z-index: 50;
+  background: rgba(244, 245, 248, 0.86);
+  backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--line);
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #000;
-  padding: 1rem 2rem;
-  font-family: 'Quicksand', sans-serif;
+  &__inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
 
-  /* --- Styles de base inchangés --- */
-  &__logo {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: gold;
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
   }
 
   &__nav {
     display: flex;
-    gap: 2rem;
+    gap: 28px;
 
     a {
-      position: relative;
+      font-size: 0.95rem;
+      color: var(--slate);
       text-decoration: none;
-      color: #fff;
-      font-weight: 400;
-      transition: color 0.2s ease-in-out;
-      /* pseudo-élément ::after pour l’underline */
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background-color: #DFA10F;
-        transition: width 0.3s ease-in-out;
-      }
-      &:hover {
-        color: #DFA10F;
-        &::after {
-          width: 100%;
-        }
-      }
-    }
-  }
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
 
-  &__contact-btn {
-    background-color: #fff;
-    color: #000;
-    font-weight: 600;
-    border: none;
-    border-radius: 20px;
-    padding: 0.5rem 1.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    &:hover {
-      background-color: #DFA10F;
-      color: #fff;
+      &:hover {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
     }
   }
 }
 
-/* ------ Media Query : écrans de moins de 768px ------ */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .header {
-    /* On empile tout en colonne */
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem; /* Ajuste le padding pour gagner de la place */
-  }
+    &__inner {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
 
-  .header__nav {
-    /* La nav prend la largeur complète et est empilée */
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center; /* Centre horizontalement */
-    margin-top: 1rem; /* Espace entre le logo et la nav */
-    gap: 1rem;       /* Moins d’écart entre les liens */
+    &__nav {
+      order: 3;
+      width: 100%;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
   }
+}
 
-  .header__contact-btn {
-    margin-top: 1rem;     /* Sépare le bouton de la nav */
-    align-self: center;   /* Centre le bouton dans la colonne */
-  }
+@media (max-width: 420px) {
+  .header__name { display: none; }
 }

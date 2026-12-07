@@ -1,31 +1,35 @@
 import React from 'react';
 import './css/header.scss';
-import Logo from '../../assets/img/logo/logoMS2.png';
+import Logo from '../logo/Logo.tsx';
+
+const links = [
+    { href: '#about', label: 'À propos' },
+    { href: '#experience', label: 'Expériences' },
+    { href: '#service', label: 'Services' },
+    { href: '#portfolio', label: 'Projets' },
+];
 
 const Header: React.FC = () => {
     return (
-        <>
-            <header className="header">
-                {/* Logo */}
-                <div className="header__logo">
-                    <img src={Logo} alt="logo" height={50} />
-                </div>
+        <header className="header">
+            <div className="container header__inner">
+                <a href="#home" className="header__brand" aria-label="Mourad Si-Yakoub, retour en haut de page">
+                    <Logo size={36} />
+                    <span className="header__name">Mourad Si-Yakoub</span>
+                </a>
 
-                {/* Liens de navigation */}
-                <nav className="header__nav">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#experience">Expériences</a>
-                    <a href="#service">Service</a>
-                    <a href="#portfolio">PorteFolio</a>
+                <nav className="header__nav" aria-label="Navigation principale">
+                    {links.map((link) => (
+                        <a key={link.href} href={link.href}>{link.label}</a>
+                    ))}
                 </nav>
 
-                {/* Bouton Contact */}
-                <button className="header__contact-btn">
-                    Contact Me
-                </button>
-            </header>
-        </>
+                <a href="#contact" className="btn btn--primary btn--sm header__cta">
+                    Me contacter
+                </a>
+            </div>
+        </header>
     );
-}
+};
+
 export default Header;

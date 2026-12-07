@@ -1,69 +1,87 @@
 .hero {
-  /* Dimensionne et centre horizontalement le hero dans la page */
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 112px 0 88px;
 
-  /* Mise en page en flex */
-  display: flex;
-  align-items: center;    /* Centre verticalement */
-  justify-content: center;/* Centre le contenu dans le conteneur */
-  gap: 2rem;             /* Espace entre le texte et l’image */
+  &__name {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.4rem, 11vw, 8.75rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
 
-  /* Hauteur et fond */
-  min-height: 80vh;     /* Hero en pleine hauteur d’écran */
-  background-color: #000;
-  color: #fff;
-  padding: 2rem;         /* Marges internes */
+    span {
+      animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
 
-  font-family: 'Quicksand', sans-serif; /* Assure-toi d’importer Quicksand dans index.html */
+    span + span {
+      animation-delay: 0.08s;
+      /* trait doré sous le nom : le seul ornement de la page */
+      &::after {
+        content: "";
+        display: block;
+        width: 96px;
+        height: 6px;
+        margin-top: 28px;
+        border-radius: 3px;
+        background: var(--accent);
+      }
+    }
+  }
+
+  &__lead {
+    margin-top: 32px;
+    max-width: 60ch;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--slate);
+    animation: heroRise 0.8s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  &__actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: heroRise 0.8s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  &__facts {
+    margin: 72px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+
+    div {
+      padding: 20px 24px 0 0;
+    }
+
+    dt {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    dd {
+      margin: 4px 0 0;
+      font-weight: 600;
+    }
+  }
 }
 
-/* --- Colonne gauche : le contenu texte --- */
-.hero__content {
-  flex: 1;
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
 }
 
-/* Styles spécifiques aux éléments texte */
-.hero__hello {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  opacity: 0.8;
-}
+@media (max-width: 860px) {
+  .hero {
+    padding: 64px 0 56px;
 
-.hero__title {
-  font-size: 3rem;
-  margin: 0.5rem 0;
-  line-height: 1.2;
-}
+    &__lead { font-size: 1.08rem; }
 
-.hero__highlight {
-  color: #DFA10F; /* Met le nom en doré */
-}
-
-.hero__subtitle {
-  font-size: 2rem;
-  margin: 1rem 0;
-  line-height: 1.2;
-}
-
-.hero__desc {
-  margin-top: 1rem;
-  font-size: 1rem;
-  line-height: 1.6;
-  max-width: 500px; /* Limite la largeur s’il y a beaucoup de texte */
-}
-
-/* --- Colonne droite : l’image --- */
-.hero__image {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Ajuste l’image au besoin */
-.hero__image img {
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
+    &__facts {
+      margin-top: 48px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 8px;
+    }
+  }
 }

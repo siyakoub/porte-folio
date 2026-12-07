@@ -1,5 +1,6 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import './css/contact.scss';
+import Section from "../section/Section.tsx";
 
 const Contact: React.FC = () => {
     const [formData, setFormData] = useState({
@@ -9,70 +10,51 @@ const Contact: React.FC = () => {
         message: "",
     });
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e: { preventDefault: () => void; }) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         console.log("Form Data Submitted:", formData);
-        // Ajoute ici la logique pour envoyer le message (ex: API ou email service)
+        // Ajoute ici la logique pour envoyer le message (ex: API ou service d’e-mail)
     };
 
     return (
-        <section className="contact" id="contact">
-            <h2 className="contact__title">📩 Contactez-moi</h2>
-            <p className="contact__intro">
-                Une idée, un projet ou simplement envie d’échanger ? Discutons ensemble ! 🚀
-            </p>
-            <p className="contact__description">
-                Que ce soit pour du UI/UX Design, du Web Design ou du développement
-                d’applications, je suis à votre disposition pour collaborer et créer des solutions innovantes.
-            </p>
-            <p className="contact__cta">📩 Envoyez-moi un message et donnons vie à vos idées !</p>
-
-            {/* Formulaire */}
-            <form className="contact__form" onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Nom Complet"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                />
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="E-mail"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                />
-                <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Numéro de téléphone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                />
-                <textarea
-                    name="message"
-                    placeholder="Commentaire"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                ></textarea>
-                <button type="submit">Envoyer</button>
+        <Section
+            id="contact"
+            title="Contact"
+            intro="Une mission, un projet ou une question technique ? Écrivez-moi, je réponds rapidement."
+        >
+            <form className="contact" onSubmit={handleSubmit}>
+                <div className="contact__row">
+                    <label className="contact__field">
+                        <span>Nom complet</span>
+                        <input type="text" name="name" autoComplete="name"
+                               value={formData.name} onChange={handleChange} required />
+                    </label>
+                    <label className="contact__field">
+                        <span>E-mail</span>
+                        <input type="email" name="email" autoComplete="email"
+                               value={formData.email} onChange={handleChange} required />
+                    </label>
+                </div>
+                <label className="contact__field">
+                    <span>Téléphone <em>(facultatif)</em></span>
+                    <input type="tel" name="phone" autoComplete="tel"
+                           value={formData.phone} onChange={handleChange} />
+                </label>
+                <label className="contact__field">
+                    <span>Message</span>
+                    <textarea name="message" rows={6}
+                              value={formData.message} onChange={handleChange} required />
+                </label>
+                <button type="submit" className="btn btn--primary contact__submit">
+                    Envoyer le message
+                </button>
             </form>
-        </section>
+        </Section>
     );
-}
+};
 
 export default Contact;

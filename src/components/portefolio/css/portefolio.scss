@@ -1,54 +1,33 @@
-.portfolio {
-  background-color: #000;
-  color: #fff;
-  padding: 3rem 2rem;
-  text-align: center;
-  font-family: 'Quicksand', sans-serif;
-  max-width: 1200px;
-  margin: 0 auto;
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
 
-  &__title {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    font-weight: 600;
+.project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ink);
   }
 
-  &__intro {
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  &__intro--sub {
-    margin-top: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  &__gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-  }
-
-  /* Chaque bloc de projet cliquable */
-  &__item {
-    position: relative;
+  &__visual {
+    aspect-ratio: 16 / 10;
+    background: var(--ink);
+    padding: 24px;
     overflow: hidden;
-    border-radius: 12px;
-    cursor: pointer; /* Indique que l'élément est cliquable */
 
-    /* Halo doré initial */
-    box-shadow:
-            0 0 20px rgba(223, 161, 15, 1),
-            0 0 60px rgba(223, 161, 15, 0.8);
-
-    /* Réserve un ratio fixe 16:9 pour l'élément */
-    aspect-ratio: 16 / 9;
-
-    /* Transition pour l'animation */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-    /* L'image occupe tout l'espace de l'item */
     img {
       width: 100%;
       height: 100%;
@@ -56,38 +35,34 @@
     }
   }
 
-  /* Effet au survol */
-  &__item:hover {
-    transform: scale(1.03); /* Légère augmentation de taille */
-    box-shadow:
-            0 0 30px rgba(223, 161, 15, 1),
-            0 0 80px rgba(223, 161, 15, 0.9);
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
   }
 
-  /* Animation sur le clic */
-  &__item:active {
-    animation: clickPulse 0.3s ease forwards;
+  &__name {
+    font-size: 1.15rem;
+    font-weight: 700;
   }
-}
 
-/* Définition de l'animation clickPulse */
-@keyframes clickPulse {
-  0% {
-    transform: scale(1.03);
-    box-shadow:
-            0 0 30px rgba(223, 161, 15, 1),
-            0 0 80px rgba(223, 161, 15, 0.9);
+  &__desc {
+    margin-top: 6px;
+    color: var(--slate);
+    font-size: 0.95rem;
+    flex: 1;
   }
-  50% {
-    transform: scale(0.95);
-    box-shadow:
-            0 0 20px rgba(223, 161, 15, 1),
-            0 0 60px rgba(223, 161, 15, 0.8);
+
+  &__cta {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent-ink);
   }
-  100% {
-    transform: scale(1.03);
-    box-shadow:
-            0 0 30px rgba(223, 161, 15, 1),
-            0 0 80px rgba(223, 161, 15, 0.9);
+
+  &:hover &__cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }

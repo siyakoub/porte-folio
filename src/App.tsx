@@ -6,18 +6,21 @@ import Experience from "./components/experience/Experience.tsx";
 import Service from "./components/service/Service.tsx";
 import Portefolio from "./components/portefolio/Portefolio.tsx";
 import Contact from "./components/contact/Contact.tsx";
+import Footer from "./components/footer/Footer.tsx";
 
 function App() {
-
   return (
     <>
-        <Header/>
+      <Header/>
+      <main>
         <Home/>
         <About/>
         <Experience/>
         <Service/>
         <Portefolio/>
         <Contact/>
+      </main>
+      <Footer/>
     </>
   )
 }

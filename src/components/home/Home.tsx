@@ -1,25 +1,41 @@
 import React from 'react';
 import './css/home.scss';
 
+const facts = [
+    { term: 'Poste actuel', value: 'Tech Lead CRO chez SNCF Connect' },
+    { term: 'Développeur depuis', value: '2020' },
+    { term: 'Stack principale', value: 'Kotlin, React, Flutter' },
+    { term: 'Langues', value: 'Français, anglais courant' },
+];
+
 const Home: React.FC = () => {
     return (
-        <section className="hero">
-            {/* Colonne gauche : Textes */}
-            <div className="hero__content">
-                <p className="hero__hello">Hello,</p>
-                <h1 className="hero__title">
-                    Je m'appelle <span className="hero__highlight">Mourad</span>
+        <section className="hero" id="home">
+            <div className="container">
+                <h1 className="hero__name">
+                    <span>Mourad</span>{' '}
+                    <span>Si-Yakoub</span>
                 </h1>
-                <h2 className="hero__subtitle">Développeur Full-Stack</h2>
-                <p className="hero__desc">
-                    &#127919; Codeur, créateur, innovateur – Je transforme des idées
-                    en applications fluides, rapides et scalables, du front-end au back-end.
-                </p>
-            </div>
 
-            {/* Colonne droite : Image */}
-            <div className="hero__image">
-                {/* Remplace ceci par ton <img src="..." alt="moi" /> */}
+                <p className="hero__lead">
+                    Développeur full-stack et Tech Lead. Je conçois et fais évoluer des produits
+                    web et mobiles, du backend Kotlin jusqu’à l’interface React ou Flutter, avec
+                    une attention particulière à la qualité du code, à la performance et au RGPD.
+                </p>
+
+                <div className="hero__actions">
+                    <a href="#contact" className="btn btn--primary">Me contacter</a>
+                    <a href="#experience" className="btn btn--ghost">Voir mon parcours</a>
+                </div>
+
+                <dl className="hero__facts">
+                    {facts.map((fact) => (
+                        <div key={fact.term}>
+                            <dt>{fact.term}</dt>
+                            <dd>{fact.value}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     );
