@@ -1,301 +1,194 @@
-$gold: #dfa10f;
-$gold-soft: rgba(223, 161, 15, 0.35);
-$card-bg: #0d0d0d;
-$text-muted: rgba(255, 255, 255, 0.65);
-
-.experience {
-  background-color: #000;
-  color: #fff;
-  padding: 3rem 2rem;
-  font-family: 'Quicksand', sans-serif;
-  max-width: 1200px;
-  margin: 0 auto;
-  scroll-margin-top: 80px; /* compense le header sticky */
-
-  &__title {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  &__intro {
-    max-width: 700px;
-    margin: 0 auto 3rem;
-    text-align: center;
-    line-height: 1.6;
-    color: $text-muted;
-  }
-
-  /* Ligne verticale de la timeline */
-  &__timeline {
-    position: relative;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 2.5rem;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      left: 0.6rem;
-      width: 2px;
-      background: linear-gradient(to bottom, $gold, rgba(223, 161, 15, 0.1));
-    }
-  }
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .job {
   position: relative;
+  padding: 0 0 56px 32px;
+  border-left: 1.5px solid var(--line);
 
-  & + & {
-    margin-top: 3rem;
+  &:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
   }
 
-  &__dot {
+  /* repère sur la frise */
+  &::before {
+    content: "";
     position: absolute;
-    left: calc(-2.5rem + 0.6rem + 1px);
-    top: 2rem;
-    width: 16px;
-    height: 16px;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #000;
-    border: 2px solid $gold;
-    transform: translateX(-50%);
-
-    &--current {
-      background: $gold;
-      box-shadow: 0 0 12px rgba(223, 161, 15, 1);
-      animation: jobPulse 2s ease-in-out infinite;
-    }
+    background: var(--bg);
+    border: 2px solid var(--slate);
   }
 
-  &__card {
-    background: $card-bg;
-    border: 1px solid $gold-soft;
-    border-radius: 16px;
-    padding: 2rem;
-    box-shadow: 0 0 25px rgba(223, 161, 15, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-
-    &:hover {
-      transform: translateY(-4px);
-      border-color: $gold;
-      box-shadow:
-              0 0 20px rgba(223, 161, 15, 0.5),
-              0 0 50px rgba(223, 161, 15, 0.25);
-    }
+  &--current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(217, 162, 58, 0.22);
   }
 
   &__header {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  &__company {
-    margin: 0;
-    color: $gold;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-  }
-
-  &__location {
-    color: $text-muted;
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 400;
+    gap: 8px 24px;
   }
 
   &__role {
-    margin: 0.4rem 0 0.25rem;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  &__company {
+    margin-top: 4px;
   }
 
   &__team {
-    margin: 0;
-    color: $text-muted;
-    font-style: italic;
+    color: var(--slate);
+    font-size: 0.95rem;
   }
 
   &__period {
     flex-shrink: 0;
-    border: 1px solid $gold-soft;
-    border-radius: 999px;
-    padding: 0.35rem 1rem;
-    font-size: 0.85rem;
-    color: $gold;
+    color: var(--slate);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    padding-top: 4px;
+  }
 
-    &--current {
-      background: $gold;
-      color: #000;
-      font-weight: 600;
-      border-color: $gold;
-    }
+  &--current &__period {
+    color: var(--accent-ink);
+    font-weight: 600;
   }
 
   &__context {
-    line-height: 1.7;
-    margin: 0 0 1.75rem;
-    color: rgba(255, 255, 255, 0.85);
+    margin-top: 16px;
+    max-width: 72ch;
   }
+
+  /* Bloc repliable des missions */
+  &__details {
+    margin-top: 20px;
+
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding: 4px 0;
+
+      &::-webkit-details-marker { display: none; }
+
+      /* chevron */
+      &::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.2s ease;
+      }
+
+      &:hover { color: var(--accent-ink); }
+    }
+
+    &[open] summary::before { transform: rotate(45deg); }
+  }
+
+  &__toggle-close { display: none; }
+  &__details[open] &__toggle-open { display: none; }
+  &__details[open] &__toggle-close { display: inline; }
 
   &__pillars {
+    margin-top: 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  /* Liste de missions (expériences sans blocs thématiques) */
-  &__missions {
+  &__list {
     list-style: none;
-    margin: 0 0 1.75rem;
+    margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 0.6rem 2rem;
 
     li {
       position: relative;
-      padding-left: 1rem;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.8);
+      padding-left: 16px;
+      font-size: 0.95rem;
+      color: var(--slate);
+
+      & + li { margin-top: 6px; }
 
       &::before {
         content: "";
         position: absolute;
         left: 0;
-        top: 0.6em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: $gold;
+        top: 0.72em;
+        width: 6px;
+        height: 1.5px;
+        background: var(--accent);
+      }
+    }
+
+    &--columns {
+      margin-top: 16px;
+      columns: 2;
+      column-gap: 32px;
+
+      li {
+        break-inside: avoid;
+        margin-bottom: 6px;
+        & + li { margin-top: 0; }
       }
     }
   }
 
   &__link {
     display: inline-block;
-    margin-bottom: 1.5rem;
-    color: $gold;
+    margin-top: 16px;
     font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-
-    &:hover {
-      border-bottom-color: $gold;
-    }
+    color: var(--accent-ink);
+    text-underline-offset: 4px;
   }
 
   &__stack {
-    list-style: none;
-    margin: 0;
-    padding: 1.25rem 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    li {
-      font-size: 0.8rem;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(223, 161, 15, 0.1);
-      border: 1px solid rgba(223, 161, 15, 0.3);
-      color: #f1c55a;
-      transition: background 0.2s ease, color 0.2s ease;
-
-      &:hover {
-        background: $gold;
-        color: #000;
-      }
-    }
+    margin-top: 20px;
   }
 }
 
 .pillar {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 12px;
-  padding: 1.1rem 1.25rem;
-  border-left: 3px solid $gold;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
 
   &__title {
-    margin: 0 0 0.75rem;
     font-size: 1rem;
-    font-weight: 600;
-    color: $gold;
-  }
-
-  &__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      position: relative;
-      padding-left: 1rem;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.8);
-
-      & + li {
-        margin-top: 0.5rem;
-      }
-
-      &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.6em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: $gold;
-      }
-    }
+    font-weight: 700;
+    margin-bottom: 10px;
   }
 }
 
-@keyframes jobPulse {
-  0%, 100% { box-shadow: 0 0 6px rgba(223, 161, 15, 0.8); }
-  50%      { box-shadow: 0 0 18px rgba(223, 161, 15, 1); }
-}
-
-@media (max-width: 600px) {
-  .experience {
-    padding: 2rem 1rem;
-
-    &__timeline {
-      padding-left: 1.75rem;
-
-      &::before {
-        left: 0.4rem;
-      }
-    }
-  }
-
+@media (max-width: 680px) {
   .job {
-    &__dot {
-      left: calc(-1.75rem + 0.4rem + 1px);
-    }
+    padding-left: 24px;
 
-    &__card {
-      padding: 1.25rem;
-    }
-
-    &__role {
-      font-size: 1.25rem;
-    }
+    &__header { flex-direction: column-reverse; }
+    &__period { padding-top: 0; }
+    &__pillars { grid-template-columns: 1fr; }
+    &__list--columns { columns: 1; }
   }
 }

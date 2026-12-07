@@ -1,102 +1,60 @@
 .contact {
-  background-color: #000;
-  color: #fff;
-  padding: 3rem 2rem;
-  text-align: center;
-  font-family: 'Quicksand', sans-serif;
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 
-  &__title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    font-weight: 600;
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  &__intro {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-  }
-
-  &__description {
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.5;
-  }
-
-  &__cta {
-    margin-top: 1rem;
-    font-weight: bold;
-  }
-
-  /* Formulaire */
-  &__form {
-    background-color: #111;
-    padding: 2rem;
-    border-radius: 12px;
+  &__field {
     display: flex;
     flex-direction: column;
-    align-items: center; /* Centre les inputs */
-    width: 100%;
-    max-width: 500px;
-    margin: 3rem auto;
-    gap: 1.5rem; /* ✅ ESPACEMENT PLUS GRAND ENTRE LES CHAMPS */
+    gap: 6px;
 
-    /* Halo doré */
-    box-shadow:
-            0 0 20px rgba(223, 161, 15, 1),
-            0 0 50px rgba(223, 161, 15, 0.7);
-  }
-
-  /* Champs de saisie */
-  &__form input,
-  &__form textarea {
-    width: 100%;
-    padding: 1rem;
-    border: none;
-    border-radius: 8px;
-    background-color: #444;
-    color: #fff;
-    font-size: 1rem;
-    text-align: center;
-    margin-bottom: 0.5rem; /* ✅ AJOUT D'ESPACE ENTRE CHAQUE INPUT */
-  }
-
-  &__form textarea {
-    height: 120px;
-    resize: none;
-  }
-
-  /* Bouton Envoyer */
-  &__form button {
-    background-color: #DFA10F;
-    color: #000;
-    font-weight: bold;
-    padding: 1rem;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    width: 100%;
-    max-width: 200px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(223, 161, 15, 1);
+    span {
+      font-size: 0.9rem;
+      font-weight: 600;
     }
+
+    em {
+      font-style: normal;
+      font-weight: 400;
+      color: var(--slate);
+    }
+
+    input,
+    textarea {
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover { border-color: #c3c9d4; }
+
+      &:focus {
+        outline: none;
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px rgba(20, 33, 61, 0.12);
+      }
+    }
+
+    textarea { resize: vertical; min-height: 140px; }
+  }
+
+  &__submit {
+    align-self: flex-start;
+    margin-top: 6px;
   }
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .contact__form {
-    max-width: 90%;
-    padding: 1.5rem;
-    gap: 1rem; /* ✅ RÉDUIT L'ESPACE SUR MOBILE POUR UN MEILLEUR ALIGNEMENT */
-  }
-
-  .contact__form input,
-  .contact__form textarea {
-    font-size: 0.9rem;
-  }
+@media (max-width: 560px) {
+  .contact__row { grid-template-columns: 1fr; }
+  .contact__submit { align-self: stretch; }
 }

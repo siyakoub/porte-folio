@@ -1,5 +1,6 @@
 import React from "react";
 import './css/experience.scss';
+import Section from "../section/Section.tsx";
 
 interface Pillar {
     title: string;
@@ -179,41 +180,40 @@ const jobs: Job[] = [
 
 const Experience: React.FC = () => {
     return (
-        <section className="experience" id="experience">
-            <h2 className="experience__title">Expériences</h2>
-            <p className="experience__intro">
-                Du développement full-stack from scratch au pilotage technique des expérimentations
-                chez SNCF Connect : mon parcours sur le Web, le mobile, le backend et l’edge.
-            </p>
+        <Section
+            id="experience"
+            title="Expériences"
+            intro="Depuis 2020, du développement from scratch au pilotage technique d’une équipe."
+        >
+            <ol className="timeline">
+                {jobs.map((job, index) => (
+                    <li className={`job${job.current ? " job--current" : ""}`} key={job.period}>
+                        <header className="job__header">
+                            <div>
+                                <h3 className="job__role">{job.role}</h3>
+                                <p className="job__company">
+                                    <strong>{job.company}</strong>
+                                    {job.location && <>, {job.location}</>}
+                                </p>
+                                <p className="job__team">{job.team}</p>
+                            </div>
+                            <p className="job__period">{job.period}</p>
+                        </header>
 
-            <ol className="experience__timeline">
-                {jobs.map((job) => (
-                    <li className="job" key={job.period}>
-                        <span className={`job__dot${job.current ? " job__dot--current" : ""}`} aria-hidden="true" />
+                        <p className="job__context">{job.context}</p>
 
-                        <article className="job__card">
-                            <header className="job__header">
-                                <div>
-                                    <p className="job__company">
-                                        {job.company}
-                                        {job.location && <span className="job__location"> · {job.location}</span>}
-                                    </p>
-                                    <h3 className="job__role">{job.role}</h3>
-                                    <p className="job__team">{job.team}</p>
-                                </div>
-                                <span className={`job__period${job.current ? " job__period--current" : ""}`}>
-                                    {job.period}
-                                </span>
-                            </header>
-
-                            <p className="job__context">{job.context}</p>
+                        <details className="job__details" open={index === 0}>
+                            <summary>
+                                <span className="job__toggle-open">Afficher les missions</span>
+                                <span className="job__toggle-close">Masquer les missions</span>
+                            </summary>
 
                             {job.pillars && (
                                 <div className="job__pillars">
                                     {job.pillars.map((pillar) => (
                                         <div className="pillar" key={pillar.title}>
                                             <h4 className="pillar__title">{pillar.title}</h4>
-                                            <ul className="pillar__list">
+                                            <ul className="job__list">
                                                 {pillar.items.map((item) => (
                                                     <li key={item}>{item}</li>
                                                 ))}
@@ -224,29 +224,29 @@ const Experience: React.FC = () => {
                             )}
 
                             {job.missions && (
-                                <ul className="job__missions">
+                                <ul className="job__list job__list--columns">
                                     {job.missions.map((mission) => (
                                         <li key={mission}>{mission}</li>
                                     ))}
                                 </ul>
                             )}
+                        </details>
 
-                            {job.link && (
-                                <a className="job__link" href={job.link.href} target="_blank" rel="noopener noreferrer">
-                                    Voir le résultat · {job.link.label} ↗
-                                </a>
-                            )}
+                        {job.link && (
+                            <a className="job__link" href={job.link.href} target="_blank" rel="noopener noreferrer">
+                                Voir le site {job.link.label}
+                            </a>
+                        )}
 
-                            <ul className="job__stack" aria-label="Environnement technique">
-                                {job.stack.map((tech) => (
-                                    <li key={tech}>{tech}</li>
-                                ))}
-                            </ul>
-                        </article>
+                        <ul className="chips job__stack" aria-label="Environnement technique">
+                            {job.stack.map((tech) => (
+                                <li key={tech}>{tech}</li>
+                            ))}
+                        </ul>
                     </li>
                 ))}
             </ol>
-        </section>
+        </Section>
     );
 };
 
