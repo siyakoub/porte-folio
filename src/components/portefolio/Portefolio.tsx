@@ -1,11 +1,20 @@
 import React from "react";
 import './css/portefolio.scss';
 import Section from "../section/Section.tsx";
+import logoSncfConnect from '../../assets/img/logoSncfConnect.png';
 import logoLayer7 from '../../assets/img/logoLayer7.png';
 import logoSoigneMoi from '../../assets/img/logoSoigneMoi.png';
 import logoOneForce from '../../assets/img/logoOneForce.png';
 
 const projects = [
+    {
+        name: 'SNCF Connect',
+        desc: 'Site et application de réservation de trains (client). A/B testing, tracking et consentement RGPD sur le Web et le mobile.',
+        logo: logoSncfConnect,
+        fill: true, // le logo a son propre fond : il remplit le visuel
+        href: 'https://www.sncf-connect.com/',
+        cta: 'Voir le site',
+    },
     {
         name: 'Layer7',
         desc: 'Site vitrine React avec éléments 3D interactifs (Spline3D), déployé en production.',
@@ -36,7 +45,7 @@ const Portefolio: React.FC = () => {
                 {projects.map((project) => (
                     <li key={project.name}>
                         <a className="project" href={project.href} target="_blank" rel="noopener noreferrer">
-                            <div className="project__visual">
+                            <div className={`project__visual${project.fill ? " project__visual--fill" : ""}`}>
                                 <img src={project.logo} alt="" loading="lazy" />
                             </div>
                             <div className="project__body">
