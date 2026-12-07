@@ -15,6 +15,7 @@ const Header: React.FC = () => {
                 <nav className="header__nav">
                     <a href="#home">Home</a>
                     <a href="#about">About</a>
+                    <a href="#experience">Expériences</a>
                     <a href="#service">Service</a>
                     <a href="#portfolio">PorteFolio</a>
                 </nav>
